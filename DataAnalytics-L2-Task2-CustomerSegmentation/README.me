@@ -1,0 +1,126 @@
+Customer Segmentation Analysis Using RFM and K-Means
+
+Project Overview
+
+This project focuses on customer segmentation using transactional data from an online retail business.
+The main objective is to identify different customer groups based on their purchasing behavior using RFM analysis and the K-Means clustering algorithm.
+The analysis helps businesses understand customer value, identify inactive customers, and develop targeted marketing strategies.
+
+Project Objectives
+Analyze customer purchasing behavior.
+Calculate Recency, Frequency, and Monetary (RFM) metrics.
+Segment customers using K-Means clustering.
+Visualize and compare customer segments.
+Develop data-driven marketing recommendations.
+
+Dataset
+Dataset: Online Retail Dataset
+Source: UCI Machine Learning Repository
+The original dataset contains 541,909 transaction records and 8 columns.
+Main columns include:
+
+InvoiceNo
+StockCode
+Description
+Quantity
+InvoiceDate
+UnitPrice
+CustomerID
+Country
+
+Tools and Technologies:
+Python
+Jupyter Notebook
+Pandas
+NumPy
+Matplotlib
+Seaborn
+Scikit-learn
+
+Project Workflow
+
+1. Data Loading and Exploration
+Imported the dataset using Pandas.
+Examined the dataset structure and data types.
+Identified missing values and duplicate records.
+Reviewed transaction dates and purchasing information.
+
+2. Data Cleaning
+Removed 5,268 duplicate records.
+Excluded cancelled transactions.
+Removed records with missing CustomerID values.
+Excluded non-positive quantities and unit prices.
+Preserved the original dataset.
+After cleaning, 392,692 transaction records remained for RFM analysis.
+
+3. Feature Engineering
+Converted InvoiceDate into datetime format.
+Calculated transaction revenue using:
+Revenue = Quantity × UnitPrice
+
+4. RFM Analysis
+Customer-level metrics were calculated:
+Recency: Number of days since the customer's last purchase.
+Frequency: Number of unique invoices per customer.
+Monetary: Total spending per customer.
+The final RFM dataset contained 4,338 unique customers.
+
+5. Data Standardization
+StandardScaler was applied to standardize the three RFM features before clustering.
+
+6. Customer Segmentation
+The K-Means algorithm was applied to divide customers into four clusters.
+The initial model used four clusters, with random_state=42 and n_init=10.
+
+7. Cluster Analysis and Visualization
+Customer segments were analyzed using their RFM characteristics.
+Three visualizations were created to compare the median Recency, Frequency, and Monetary values across clusters.
+
+Key Results
+The analysis identified four customer segments:
+Cluster	Customers	Segment
+0	3,054	Regular Customers
+1	1,067	At-Risk Customers
+2	13	VIP / Top-Value Customers
+3	204	Loyal High-Value Customers
+
+Main Findings
+Cluster 0 represents the largest customer segment.
+Cluster 1 contains customers with low purchase frequency and long periods since their last purchase.
+Cluster 2 contains a small group of exceptionally high-value customers.
+Cluster 3 represents active customers with relatively high purchase frequency and spending.
+
+Marketing Recommendations
+VIP Customers: Provide exclusive offers and personalized rewards.
+Loyal High-Value Customers: Strengthen retention through loyalty programs.
+Regular Customers: Encourage repeat purchases through targeted promotions.
+At-Risk Customers: Launch win-back campaigns to reactivate inactive customers.
+Project Structure
+
+Customer-Segmentation-Analysis/
+├── Customer_Segmentation_Analysis.ipynb
+├── Online Retail.csv
+├── cluster_summary.csv
+├── customer_rfm_segments.csv
+├── README.md
+│
+└── figures/
+    ├── recency_by_cluster.png
+    ├── frequency_by_cluster.png
+    └── monetary_by_cluster.png
+
+How to Run the Project
+
+Clone or download this repository.
+Install the required Python libraries:
+%mamba install pandas numpy matplotlib seaborn scikit-learn
+Open the Jupyter Notebook.
+Run the notebook cells in order.
+
+Conclusion
+This project demonstrates how RFM analysis and K-Means clustering can be used to identify customer segments and understand purchasing behavior.
+The results provide useful insights for customer retention, targeted marketing, and business decision-making.
+
+Project Category: Data Analytics
+Track: OIBSIP
+Task: Customer Segmentation Analysis
