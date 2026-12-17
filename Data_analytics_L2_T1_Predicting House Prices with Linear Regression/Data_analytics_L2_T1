@@ -1,0 +1,168 @@
+House Price Prediction Using Linear Regression
+
+Project Overview
+This project focuses on predicting house prices using machine learning techniques, with a particular focus on Linear Regression.
+The project uses the Melbourne Housing Prices dataset to explore the factors associated with house prices, prepare the data, train regression models, and evaluate their predictive performance.
+The main objective is to build a regression model that can estimate house prices based on selected property characteristics and geographical features.
+
+Project Objectives
+- Explore and understand the Melbourne housing dataset.
+- Perform Exploratory Data Analysis (EDA).
+- Identify and handle missing values.
+- Select relevant features for price prediction.
+- Apply One-Hot Encoding to categorical variables.
+- Analyze correlations between numerical features.
+- Train a Linear Regression model.
+- Evaluate model performance using MSE, RMSE, and R².
+- Analyze prediction errors and model coefficients.
+- Compare Linear Regression with Ridge Regression.
+
+Dataset
+The project uses the Melbourne Housing Prices dataset.
+The original dataset contains 63,023 rows and 13 columns.
+The target variable is `Price`, which represents the property selling price.
+
+The selected features include:
+- Rooms
+- Distance
+- Propertycount
+- Type
+- Suburb
+- Regionname
+- Postcode
+- CouncilArea
+
+Tools and Technologies
+The project was developed using:
+- Python
+- Jupyter Notebook
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
+
+Project Workflow
+1. Data Loading and Exploration
+The dataset was loaded using Pandas.
+Initial exploration included:
+
+- Checking dataset dimensions.
+- Reviewing column names and data types.
+- Identifying missing values.
+- Generating descriptive statistics.
+- Examining the distribution of house prices.
+
+ 2. Data Cleaning
+The `Price` column contained 14,590 missing values, representing approximately 23.15% of the original dataset.
+Rows with missing target values were removed because they could not be used for supervised price prediction.
+The remaining dataset contained 48,433 observations.
+
+ 3. Feature Selection
+Eight features were selected based on their potential relevance to house prices.
+The `Address`, `SellerG`, `Method`, and `Date` columns were excluded from the selected feature set.
+
+4. Exploratory Data Analysis
+Exploratory analysis was performed to understand the relationships between numerical variables and house prices.
+A correlation heatmap was created to examine the relationships between Rooms, Distance, Propertycount, and Price.
+
+5. Data Preprocessing
+The dataset was divided into numerical and categorical features.
+Numerical missing values were handled using median imputation.
+Categorical missing values were handled using most-frequent imputation.
+One-Hot Encoding was applied to categorical features to convert them into numerical representations.
+The preprocessing pipeline was fitted on the training data and then applied to the testing data to avoid data leakage.
+
+6. Train-Test Split
+The dataset was divided into:
+- 80% Training Data
+- 20% Testing Data
+The split was performed using `train_test_split` with `random_state=42`.
+
+7. Model Training
+Two regression models were trained:
+- Linear Regression
+- Ridge Regression with alpha = 1.0
+Both models used the same training and testing datasets.
+
+8. Model Evaluation
+The models were evaluated using:
+- Mean Squared Error (MSE)
+- Root Mean Squared Error (RMSE)
+- R² Score
+The Linear Regression model achieved an R² score of approximately 0.6409.
+This indicates that the model explains approximately 64.09% of the variation in house prices in the test dataset.
+
+9. Residual Analysis
+Residual analysis was performed to examine prediction errors.
+The residual plot showed a non-uniform spread of errors, suggesting possible heteroscedasticity.
+The Linear Regression model also produced 76 negative predictions out of 9,687 test observations.
+These predictions are unrealistic because house prices cannot be negative. This highlights a limitation of standard Linear Regression, which does not impose non-negative prediction constraints.
+
+10. Coefficient Analysis
+Model coefficients were examined to understand how selected features contribute to predicted house prices.
+Positive coefficients indicate an increase in the predicted price, while negative coefficients indicate a decrease, assuming other features remain constant.
+The results should be interpreted as model relationships rather than causal effects.
+
+ Model Results
+Linear Regression
+- MSE: 123,029,684,986.55
+- RMSE: 350,755.88
+- R² Score: 0.6409
+
+Ridge Regression
+- Alpha: 1.0
+- MSE: 129,123,856,400.26
+- RMSE: 359,338.08
+- R² Score: 0.6231
+
+Model Comparison
+Linear Regression performed better than Ridge Regression with the selected alpha value.
+It achieved a lower MSE and RMSE and a higher R² score.
+Therefore, Linear Regression was selected as the best-performing model in this experiment.
+
+Project Visualizations
+The project includes five visualizations saved in the `sreen shots` directory:
+- price_distribution.png – Distribution of house prices.
+- correlation_heatmap.png – Correlations between numerical features.
+- actual_vs_predicted.png – Comparison of actual and predicted prices.
+- residual_plot.png – Analysis of prediction errors.
+- model_comparison.png – Performance comparison between Linear Regression and Ridge Regression.
+
+Project Structure
+House-Price-Prediction/
+├── MELBOURNE_HOUSE_PRICES_LESS.csv
+├── House_Price_Prediction.ipynb
+├── README.md
+│
+└── sreen shots/
+    ├── price_distribution.png
+    ├── correlation_heatmap.png
+    ├── actual_vs_predicted.png
+    ├── residual_plot.png
+    └── model_comparison.png
+
+Limitations
+- Approximately 23.15% of the original target values were missing and removed.
+- The model produced a small number of negative price predictions.
+- The residual plot suggested possible heteroscedasticity.
+- Ridge Regression with alpha = 1.0 did not improve model performance.
+- The model's predictions are estimates and should not be treated as exact market prices.
+
+How to Run the Project
+1. Clone or download this repository.
+2. Install the required libraries:
+mamba install pandas numpy matplotlib seaborn scikit-learn jupyter
+3. Open Jupyter Notebook:
+jupyter notebook
+4. Open `House_Price_Prediction.ipynb`.
+5. Run the notebook cells in order.
+
+Conclusion
+This project demonstrates a complete machine learning workflow for house price prediction, starting with data exploration and preprocessing and ending with model evaluation and comparison.
+Linear Regression achieved an R² score of approximately 0.6409 and outperformed Ridge Regression with alpha = 1.0 in this experiment.
+The project also highlights important practical challenges in regression analysis, including missing target values, prediction errors, heteroscedasticity, and unrealistic negative predictions.
+
+
+Task: OIBSIP – Level 2 – Task 1
+
